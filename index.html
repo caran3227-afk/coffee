@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espresso & Vibes | Premium Coffee Experience</title>
+    <meta name="description" content="Experience the finest artisanal coffee in a cozy, modern atmosphere.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            900: '#2C1810',
+                            800: '#3E2723',
+                            700: '#5D4037',
+                            600: '#8D6E63',
+                            500: '#A1887F',
+                            400: '#BCAAA4',
+                            300: '#D7CCC8',
+                            200: '#EFEBE9',
+                            100: '#F5E6CA',
+                            50: '#FAEDCD',
+                        },
+                        brand: {
+                            accent: '#D4A373',
+                            dark: '#1a0f0a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    boxShadow: {
+                        '3d': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(255,255,255,0.1) inset',
+                        '3d-hover': '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255,255,255,0.2) inset',
+                        'inner-light': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(44, 24, 16, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-shadow-lg {
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .smooth-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 3D Card Effects */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        .tilt-card {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .tilt-content {
+            transform: translateZ(20px);
+        }
+
+        .tilt-content-deep {
+            transform: translateZ(50px);
+        }
+
+        /* Button Press Effect */
+        .btn-press:active {
+            transform: scale(0.95) translateY(2px);
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2C1810;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BCAAA4;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-coffee-50 text-coffee-900 antialiased selection:bg-brand-accent selection:text-white overflow-x-hidden perspective-1000">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300 shadow-3d">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex-shrink-0 cursor-pointer flex items-center gap-2 group">
+                    <span class="text-3xl transform group-hover:rotate-12 transition-transform duration-300">☕</span>
+                    <span class="font-serif font-bold text-2xl text-white tracking-wider drop-shadow-md">BREW<span
+                            class="text-brand-accent">HAVEN</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="index.html"
+                            class="text-sm font-medium text-brand-accent tracking-wide hover:scale-110 transition-transform">HOME</a>
+                        <a href="about.html"
+                            class="text-sm font-medium text-white/80 hover:text-white transition-colors tracking-wide hover:scale-110 transform duration-200">ABOUT</a>
+                        <a href="#menu"
+                            class="text-sm font-medium text-white/80 hover:text-white transition-colors tracking-wide hover:scale-110 transform duration-200">MENU</a>
+                        <a href="contact.html"
+                            class="text-sm font-medium text-white/80 hover:text-white transition-colors tracking-wide hover:scale-110 transform duration-200">CONTACT</a>
+                        <a href="terms.html"
+                            class="text-sm font-medium text-white/80 hover:text-white transition-colors tracking-wide hover:scale-110 transform duration-200">TERMS</a>
+                        <a href="contact.html"
+                            class="btn-press px-6 py-2.5 rounded-full bg-brand-accent text-white font-semibold text-sm hover:bg-white hover:text-coffee-900 smooth-transition shadow-lg shadow-brand-accent/20 border border-white/20 hover:shadow-brand-accent/50 transform hover:-translate-y-0.5">VISIT
+                            US</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-white hover:text-brand-accent transition-colors">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Cup Container (Fixed) -->
+    <div
+        class="fixed top-0 right-0 w-1/2 h-screen pointer-events-none z-20 hidden lg:block overflow-hidden filter drop-shadow-2xl">
+        <img src="./floating_cup.png" id="floating-cup" alt="Floating Coffee Cup"
+            class="absolute w-96 h-96 object-contain opacity-0 transform translate-x-32 translate-y-32">
+    </div>
+
+    <!-- Falling Beans Container (Left Side) -->
+    <div id="bean-container"
+        class="fixed top-0 left-0 w-40 h-screen pointer-events-none z-20 hidden lg:block overflow-hidden">
+        <!-- Beans injected via JS -->
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="relative h-screen flex items-center justify-center overflow-hidden w-full perspective-1000">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="./hero.png" alt="Coffee Shop Interior"
+                class="w-full h-full object-cover scale-105 transition-transform duration-[20s] ease-linear hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-coffee-900 via-coffee-900/60 to-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16 preserve-3d">
+            <div class="animate-float">
+                <span
+                    class="inline-block py-2 px-4 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 text-brand-accent text-sm font-bold tracking-wider mb-6 animate-fade-in-up shadow-3d"
+                    style="animation-delay: 0.1s;">
+                    ✨ EST. 2024 • ARTISAN COFFEE ROASTERS
+                </span>
+            </div>
+
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-9xl font-bold text-white mb-6 leading-tight tracking-tight text-shadow-lg animate-fade-in-up perspective-1000"
+                style="animation-delay: 0.2s;">
+                Awaken Your <br />
+                <span
+                    class="inline-block transform hover:scale-105 transition-transform duration-500 text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-orange-300 to-coffee-100 italic drop-shadow-sm">Senses</span>
+            </h1>
+
+            <p class="text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed animate-fade-in-up drop-shadow-md"
+                style="animation-delay: 0.4s;">
+                Experience the perfect blend of ethically sourced beans and masterful brewing in a sanctuary designed
+                for coffee lovers.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center animate-fade-in-up"
+                style="animation-delay: 0.6s;">
+                <a href="#menu"
+                    class="btn-press group relative px-10 py-5 bg-gradient-to-br from-brand-accent to-coffee-600 text-white font-bold rounded-full overflow-hidden shadow-2xl shadow-brand-accent/40 smooth-transition hover:-translate-y-1 hover:shadow-brand-accent/60 border border-white/10">
+                    <span class="relative z-10 flex items-center gap-2">Explore Menu <span
+                            class="group-hover:translate-x-1 transition-transform">→</span></span>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0">
+                    </div>
+                </a>
+                <a href="about.html"
+                    class="btn-press px-10 py-5 bg-white/5 border border-white/30 text-white font-bold rounded-full hover:bg-white/10 backdrop-blur-md smooth-transition hover:-translate-y-1 shadow-lg hover:shadow-white/10">
+                    My Philosophy
+                </a>
+            </div>
+        </div>
+
+        <div
+            class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block text-white/80 filter drop-shadow-lg">
+            <span class="text-xs tracking-widest uppercase mb-2 block text-center font-bold">Scroll Down</span>
+            <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Cinematic Video Section -->
+    <section class="h-screen relative overflow-hidden flex items-center justify-center bg-black perspective-1000">
+        <video class="absolute inset-0 w-full h-full object-cover opacity-60" autoplay muted loop playsinline
+            poster="./latte.png">
+            <source
+                src="https://assets.mixkit.co/videos/preview/mixkit-barista-making-coffee-in-a-coffee-machine-4235-large.mp4"
+                type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="relative z-10 text-center max-w-6xl px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div
+                class="tilt-card bg-black/30 backdrop-blur-xl p-10 rounded-3xl border border-white/10 text-left shadow-2xl">
+                <div class="tilt-content">
+                    <h2
+                        class="font-serif text-4xl md:text-5xl text-white font-bold mb-6 drop-shadow-xl border-l-4 border-brand-accent pl-4">
+                        The Art of <br>Extraction</h2>
+                    <p class="text-xl text-gray-200 font-light mb-8 leading-relaxed">
+                        Precision is our promise. Watch as 9 bars of pressure transform perfectly ground beans into a
+                        rich, complex espresso.
+                    </p>
+                    <div class="flex gap-6 p-4 bg-white/5 rounded-2xl border border-white/5 backdrop-blur-sm">
+                        <div class="text-center flex-1">
+                            <span class="block text-3xl font-bold text-brand-accent animate-pulse-slow">93°C</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider font-bold">Temp</span>
+                        </div>
+                        <div class="w-px bg-white/20"></div>
+                        <div class="text-center flex-1">
+                            <span class="block text-3xl font-bold text-brand-accent">25s</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider font-bold">Flow</span>
+                        </div>
+                        <div class="w-px bg-white/20"></div>
+                        <div class="text-center flex-1">
+                            <span class="block text-3xl font-bold text-brand-accent">19g</span>
+                            <span class="text-xs text-gray-400 uppercase tracking-wider font-bold">Dose</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div><!-- Spacer --></div>
+        </div>
+    </section>
+
+    <!-- Scroll Trigger Section -->
+    <section id="scrolling-cup-trigger" class="py-24 bg-coffee-100 relative overflow-hidden perspective-1000">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div id="cup-text-1" class="lg:pr-12 relative z-10 preserve-3d">
+                <div class="absolute -top-16 -left-16 text-[12rem] text-white opacity-50 font-serif font-black select-none pointer-events-none transform -rotate-12 translate-z-10 text-shadow-lg"
+                    style="color: rgba(255,255,255,0.4);">01</div>
+                <div
+                    class="relative z-10 tilt-card bg-white/50 backdrop-blur-sm p-8 rounded-3xl border border-white/40 shadow-xl">
+                    <h2 class="font-serif text-5xl text-coffee-900 font-bold mb-6 relative tilt-content">Roasted to
+                        Perfection</h2>
+                    <p class="text-xl text-coffee-800 leading-relaxed mb-6 tilt-content">
+                        Our beans are selected from the top 1% of crops worldwide. We roast in small batches to ensure
+                        every nuance of flavor—from the bright acidity of our Ethiopian Yirgacheffe to the deep
+                        chocolate notes of our Colombian Supremo—is preserved.
+                    </p>
+                    <div class="h-1.5 w-32 bg-brand-accent rounded-full tilt-content shadow-inner"></div>
+                </div>
+            </div>
+            <!-- Mobile Cup Placeholder -->
+            <div class="lg:hidden">
+                <img src="./floating_cup.png" alt="Cup" class="mx-auto w-64 grayscale-0 drop-shadow-2xl animate-float">
+            </div>
+        </div>
+    </section>
+
+    <!-- Process / Details Section (New) -->
+    <section class="py-24 bg-coffee-900 text-white relative overflow-hidden perspective-1000">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20 animate-fade-in-up">
+                <h4 class="text-brand-accent font-bold tracking-[0.3em] uppercase text-sm mb-4">How We Do It</h4>
+                <h2
+                    class="font-serif text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-400">
+                    Seed to Cup Process</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="tilt-card relative group h-full">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent rounded-3xl transform rotate-3 transition-transform group-hover:rotate-6 opacity-50">
+                    </div>
+                    <div
+                        class="relative p-8 border border-white/10 rounded-3xl h-full backdrop-blur-md bg-black/20 hover:bg-black/40 transition-colors shadow-2xl flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-4xl shadow-inner group-hover:scale-110 transition-transform duration-300 tilt-content-deep">
+                            🌱</div>
+                        <h3 class="text-2xl font-bold font-serif mb-3 text-brand-accent tilt-content">Sourcing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed tilt-content">Direct trade with farmers in
+                            high-altitude regions to ensure quality and fairness.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="tilt-card relative group h-full mt-8 md:mt-0">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent rounded-3xl transform -rotate-2 transition-transform group-hover:-rotate-4 opacity-50">
+                    </div>
+                    <div
+                        class="relative p-8 border border-white/10 rounded-3xl h-full backdrop-blur-md bg-black/20 hover:bg-black/40 transition-colors shadow-2xl flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-4xl shadow-inner group-hover:scale-110 transition-transform duration-300 tilt-content-deep">
+                            🔥</div>
+                        <h3 class="text-2xl font-bold font-serif mb-3 text-brand-accent tilt-content">Roasting</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed tilt-content">Small-batch roasting in our local
+                            facility to unlock unique flavor profiles.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="tilt-card relative group h-full">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent rounded-3xl transform rotate-2 transition-transform group-hover:rotate-5 opacity-50">
+                    </div>
+                    <div
+                        class="relative p-8 border border-white/10 rounded-3xl h-full backdrop-blur-md bg-black/20 hover:bg-black/40 transition-colors shadow-2xl flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-4xl shadow-inner group-hover:scale-110 transition-transform duration-300 tilt-content-deep">
+                            ⚖️</div>
+                        <h3 class="text-2xl font-bold font-serif mb-3 text-brand-accent tilt-content">Grinding</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed tilt-content">Precision grinding moments before
+                            brewing to preserve volatile aromatics.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="tilt-card relative group h-full mt-8 md:mt-0">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent rounded-3xl transform -rotate-3 transition-transform group-hover:-rotate-6 opacity-50">
+                    </div>
+                    <div
+                        class="relative p-8 border border-white/10 rounded-3xl h-full backdrop-blur-md bg-black/20 hover:bg-black/40 transition-colors shadow-2xl flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-4xl shadow-inner group-hover:scale-110 transition-transform duration-300 tilt-content-deep">
+                            ☕</div>
+                        <h3 class="text-2xl font-bold font-serif mb-3 text-brand-accent tilt-content">Brewing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed tilt-content">Expert extraction by skilled
+                            baristas using world-class equipment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Abstract Bg -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0 opacity-10">
+            <div
+                class="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(circle,rgba(212,163,115,0.3)_0%,transparent_70%)] animate-pulse-slow">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative perspective-1000">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="hidden lg:block"></div> <!-- Spacer for cup -->
+            <div id="cup-text-2" class="lg:pl-12 text-right relative z-10 preserve-3d">
+                <div
+                    class="absolute -top-16 -right-10 text-[12rem] text-coffee-100 opacity-60 font-serif font-black select-none pointer-events-none transform rotate-12 translate-z-10 text-shadow-sm">
+                    02</div>
+                <div
+                    class="relative z-10 tilt-card bg-white/80 backdrop-blur-sm p-8 rounded-3xl border border-gray-100 shadow-xl">
+                    <h2 class="font-serif text-5xl text-coffee-900 font-bold mb-6 relative tilt-content">Brewed with
+                        Passion</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-6 tilt-content">
+                        Technology meets tradition. We use state-of-the-art espresso machines calibrated daily, but the
+                        final touch is always human. Our latte art isn't just decoration; it's the signature of a
+                        barista who cares.
+                    </p>
+                    <div class="h-1.5 w-32 bg-brand-accent rounded-full ml-auto tilt-content shadow-inner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-coffee-50 relative perspective-1000">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 animate-float">
+                <h4 class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-2">Our Menu</h4>
+                <h2 class="font-serif text-4xl md:text-5xl text-coffee-900 font-bold mb-6 drop-shadow-md">Curated
+                    Selection</h2>
+                <p class="text-gray-600">Discover our signature blends and seasonal specials, crafted to perfection.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div
+                    class="tilt-card group bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:shadow-brand-accent/20 smooth-transition border border-transparent hover:border-brand-accent/20 relative overflow-hidden transform hover:-translate-y-2">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-accent/20 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-coffee-900 font-bold">Espresso</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$3.50</span>
+                        </div>
+                        <p class="text-gray-600 mb-8 text-sm leading-relaxed tilt-content">A rich, concentrated shot of
+                            pure arabica coffee with a golden crema.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-coffee-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Strong</span>
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Bold</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="tilt-card group bg-coffee-900 p-8 rounded-3xl shadow-2xl hover:shadow-black/50 smooth-transition transform md:-translate-y-6 border border-white/10 relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-white/10 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-white font-bold">Cappuccino</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$4.50</span>
+                        </div>
+                        <p class="text-gray-300 mb-8 text-sm leading-relaxed tilt-content">Espresso with steamed milk
+                            and a thick layer of foam, dusted with cacao.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-white/10 rounded-md">Creamy</span>
+                            <span class="px-2 py-1 bg-white/10 rounded-md">Classic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="tilt-card group bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:shadow-brand-accent/20 smooth-transition border border-transparent hover:border-brand-accent/20 relative overflow-hidden transform hover:-translate-y-2">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-accent/20 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-coffee-900 font-bold">Flat White</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$4.25</span>
+                        </div>
+                        <p class="text-gray-600 mb-8 text-sm leading-relaxed tilt-content">Two shots of espresso with
+                            silky micro-foam milk for a velvety texture.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-coffee-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Smooth</span>
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Rich</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="tilt-card group bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:shadow-brand-accent/20 smooth-transition border border-transparent hover:border-brand-accent/20 relative overflow-hidden transform hover:-translate-y-2">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-accent/20 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-coffee-900 font-bold">Cold Brew</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$4.00</span>
+                        </div>
+                        <p class="text-gray-600 mb-8 text-sm leading-relaxed tilt-content">Steeped for 24 hours, served
+                            over ice. Naturally sweet and smooth.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-coffee-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Cold</span>
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Refreshing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div
+                    class="tilt-card group bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:shadow-brand-accent/20 smooth-transition border border-transparent hover:border-brand-accent/20 relative overflow-hidden transform hover:-translate-y-2">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-accent/20 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-coffee-900 font-bold">Mocha</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$5.00</span>
+                        </div>
+                        <p class="text-gray-600 mb-8 text-sm leading-relaxed tilt-content">Espresso met with rich dark
+                            chocolate sauce and steamed milk.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-coffee-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Sweet</span>
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Indulgent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div
+                    class="tilt-card group bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:shadow-brand-accent/20 smooth-transition border border-transparent hover:border-brand-accent/20 relative overflow-hidden transform hover:-translate-y-2">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-accent/20 to-transparent rounded-bl-[100px] -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4 tilt-content">
+                            <h3 class="font-serif text-3xl text-coffee-900 font-bold">Macchiato</h3>
+                            <span class="text-brand-accent font-bold text-xl drop-shadow-sm">$4.75</span>
+                        </div>
+                        <p class="text-gray-600 mb-8 text-sm leading-relaxed tilt-content">Vanilla syrup, steamed milk,
+                            espresso, and caramel drizzle.</p>
+                        <div
+                            class="flex items-center gap-2 text-xs font-bold text-coffee-400 uppercase tracking-wider tilt-content">
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Sweet</span>
+                            <span class="px-2 py-1 bg-coffee-100 rounded-md">Layered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16 scale-100 hover:scale-105 transition-transform duration-300">
+                <a href="#"
+                    class="btn-press inline-flex items-center gap-3 text-coffee-900 font-bold border-2 border-brand-accent px-8 py-3 rounded-full hover:bg-brand-accent hover:text-white smooth-transition shadow-lg">
+                    View Full Menu <span aria-hidden="true" class="text-xl">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Footer -->
+    <footer id="contact" class="bg-coffee-900 text-white pt-24 pb-12 relative overflow-hidden">
+        <div
+            class="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/coffee.png')]">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-12">
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <span class="text-3xl animate-bounce">☕</span>
+                        <span class="font-serif font-bold text-2xl tracking-wider">BREW<span
+                                class="text-brand-accent">HAVEN</span></span>
+                    </a>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Crafting moments of joy, one cup at a time. Visit us for an unforgettable coffee experience.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-lg font-bold mb-6 text-brand-accent">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="index.html"
+                                class="text-gray-400 hover:text-white hover:translate-x-2 display-block transition-transform">Home</a>
+                        </li>
+                        <li><a href="about.html"
+                                class="text-gray-400 hover:text-white hover:translate-x-2 display-block transition-transform">About
+                                Us</a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-white hover:translate-x-2 display-block transition-transform">Contact</a>
+                        </li>
+                        <li><a href="terms.html"
+                                class="text-gray-400 hover:text-white hover:translate-x-2 display-block transition-transform">Terms
+                                of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-lg font-bold mb-6 text-brand-accent">Contact</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-accent">📍</span>
+                            123 Coffee Lane<br>Brew City, BC 90210
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="text-brand-accent">📞</span>
+                            (555) 123-4567
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-lg font-bold mb-6 text-brand-accent">Hours</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Mon - Fri</span>
+                            <span class="text-white font-medium">6am - 8pm</span>
+                        </li>
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Saturday</span>
+                            <span class="text-white font-medium">7am - 9pm</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span class="text-white font-medium">7am - 7pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center text-gray-500 text-sm">
+                &copy; 2024 BrewHaven Coffee. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const cup = document.getElementById('floating-cup');
+
+        // Initial state
+        gsap.set(cup, {
+            opacity: 0,
+            y: -100,
+            x: 100,
+            scale: 0.8
+        });
+
+        // Intro animation for cup
+        gsap.to(cup, {
+            scrollTrigger: {
+                trigger: "#scrolling-cup-trigger",
+                start: "top center",
+                end: "bottom center",
+                scrub: 1,
+                toggleActions: "play reverse play reverse"
+            },
+            opacity: 1,
+            y: 350, // Move down
+            x: -50, // Move left towards center
+            rotation: -15,
+            scale: 1,
+            duration: 3
+        });
+
+        gsap.to(cup, {
+            scrollTrigger: {
+                trigger: "#cup-text-2",
+                start: "top center",
+                end: "bottom top",
+                scrub: 1,
+            },
+            opacity: 0,
+            y: 800,
+            scale: 0.5
+        });
+
+        // Falling Beans Animation
+        const beanContainer = document.getElementById('bean-container');
+        const beanCount = 10;
+
+        for (let i = 0; i < beanCount; i++) {
+            const bean = document.createElement('img');
+            bean.src = './bean.png';
+            bean.className = 'absolute w-8 h-8 md:w-16 md:h-16 object-contain opacity-0 blur-[1px]';
+            bean.style.left = (Math.random() * 80 + 10) + '%';
+            bean.style.top = -100 + 'px';
+            beanContainer.appendChild(bean);
+
+            // Random depth effect by size
+            const scale = 0.5 + Math.random() * 0.8;
+            gsap.set(bean, { scale: scale, zIndex: Math.floor(scale * 10) });
+
+            gsap.to(bean, {
+                y: '100vh',
+                rotation: 360 * 4,
+                opacity: 0.4 + Math.random() * 0.4,
+                duration: 5 + Math.random() * 8,
+                delay: Math.random() * 5,
+                repeat: -1,
+                ease: 'none'
+            });
+        }
+
+        // 3D Tilt Effect Logic
+        document.addEventListener('mousemove', (e) => {
+            const tiltCards = document.querySelectorAll('.tilt-card');
+
+            tiltCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Only animate if mouse is near or over element to save performance
+                // or just simplify to bounding check
+                if (x >= -50 && x <= rect.width + 50 && y >= -50 && y <= rect.height + 50) {
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg rotation
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                } else {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+                }
+            });
+        });
+
+        // Reset tilt on mouse leave
+        document.addEventListener('mouseout', (e) => {
+            const tiltCards = document.querySelectorAll('.tilt-card');
+            tiltCards.forEach(card => {
+                // Only reset if we are truly out of the card area interactions
+                // Simplified: we rely on the mousemove check above for mostly correct behavior
+            });
+        });
+
+    </script>
+</body>
+
+</html>
